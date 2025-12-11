@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-family:
+        "Space Grotesk",
+        "Inter",
+        system-ui,
+        -apple-system,
+        sans-serif;
+    color: #0f172a;
+    background-color: #f5f7fb;
+}
+
+@layer base {
+    body {
+        @apply min-h-screen bg-[radial-gradient(circle_at_10%_20%,#e0f2fe_0,transparent_22%),radial-gradient(circle_at_90%_10%,#cffafe_0,transparent_20%),page] text-slate-900 antialiased;
+    }
+
+    #root {
+        @apply min-h-screen flex;
+    }
+
+    a {
+        @apply text-inherit no-underline;
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply sr-only focus:not-sr-only fixed left-3 top-3 z-50 rounded-sm bg-primary px-4 py-2 text-white shadow-md;
+    }
+
+    .page {
+        @apply flex w-full justify-center px-4 py-10 lg:px-8;
+    }
+
+    .page__content {
+        @apply w-full max-w-5xl space-y-8;
+    }
+
+    .page__header {
+        @apply flex flex-col gap-2;
+    }
+
+    .card {
+        @apply rounded-md border border-slate-200 bg-white p-6 shadow-elevated;
+    }
+
+    .muted {
+        @apply text-slate-500;
+    }
+
+    .text-error {
+        @apply text-red-600 font-semibold;
+    }
+}
+
+@layer utilities {
+    .glass {
+        @apply bg-white/70 backdrop-blur border border-white/60 shadow-soft;
+    }
+}
